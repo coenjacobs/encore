@@ -32,8 +32,9 @@ final class CheckCommand extends Command
         }
 
         $result = $this->checker->check($path);
-        foreach ($result->problems as $problem) {
-            $output->writeln($problem->message, OutputInterface::OUTPUT_RAW);
+        foreach ((new CheckReport())->lines($result) as $line) {
+            // Paths and class names may contain terminal controls or Console markup.
+            $output->writeln(addcslashes($line, "\0..\37\177"), OutputInterface::OUTPUT_RAW);
         }
 
         return $result->exitCode();

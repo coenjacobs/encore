@@ -3,8 +3,13 @@
 
 declare(strict_types=1);
 
-use CoenJacobs\Encore\Check\PlaceholderChecker;
+use CoenJacobs\Encore\Check\DistributionChecker;
 use CoenJacobs\Encore\Console\CheckCommand;
+use CoenJacobs\Encore\Distribution\DefaultDistributionFactory;
+use CoenJacobs\Encore\Inspection\ComposerInspector;
+use CoenJacobs\Encore\Inspection\JetpackInspector;
+use CoenJacobs\Encore\Inspection\LoaderDiscovery;
+use CoenJacobs\Encore\Inspection\StaticPathResolver;
 use Composer\InstalledVersions;
 use Symfony\Component\Console\Application;
 use Symfony\Component\Console\Exception\ExceptionInterface;
@@ -20,7 +25,13 @@ require $autoload;
 
 $version = InstalledVersions::getPrettyVersion('coenjacobs/encore');
 $application = new Application('Encore', $version === null || $version === '1.0.0+no-version-set' ? 'dev' : $version);
-$application->addCommand(new CheckCommand(new PlaceholderChecker()));
+$resolver = new StaticPathResolver();
+$checker = new DistributionChecker(
+    new DefaultDistributionFactory(),
+    new LoaderDiscovery(),
+    [new ComposerInspector($resolver), new JetpackInspector($resolver)],
+);
+$application->addCommand(new CheckCommand($checker));
 $application->setCatchExceptions(false);
 
 try {
