@@ -1,14 +1,17 @@
 # Testing Encore
 
-From a fresh checkout with Docker and Compose installed, run the following commands.
+From a fresh checkout with Docker and Compose installed, run the following commands. You won't need PHP or Composer on your machine.
 
 ```sh
 docker compose build builder
 docker compose run --rm builder composer install
+docker compose run --rm builder bin/encore check tests/Fixtures/PlatformRestored
 docker compose run --rm builder composer test
 ```
 
-The `builder` service includes Xdebug and mounts your checkout at `/encore`. The mount hides the image's dependencies, so run `composer install` as shown above to populate `vendor/` and repeat it whenever the lock file changes.
+The `builder` service includes Xdebug and mounts your checkout at `/encore`. The mount hides the image's dependencies, so run `composer install` as shown above to populate `vendor/` and repeat it whenever the lock file changes. Both Compose services default to PHP 8.5.
+
+The sample check should print `All referenced files were found.` The integration tests run the CLI on the directories in [tests/Fixtures](../tests/Fixtures) and on ZIPs built from those same files. No plugin downloads are needed.
 
 To run a single check, replace `test` in the last command with one of these scripts.
 
