@@ -1,0 +1,8 @@
+<?xml version="1.0"?>
+<ruleset name="Encore">
+    <file>src</file>
+
+    <rule ref="PSR12"/>
+    <rule ref="PHPCompatibility"/>
+    <config name="testVersion" value="8.2-8.5"/>
+</ruleset>

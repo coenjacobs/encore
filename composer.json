@@ -9,7 +9,15 @@
         "symfony/console": "^7.4"
     },
     "require-dev": {
-        "phpunit/phpunit": "^11.5"
+        "dealerdirect/phpcodesniffer-composer-installer": "^1.0",
+        "mheap/phpunit-github-actions-printer": "^1.5",
+        "phpcompatibility/php-compatibility": "^10.1@dev",
+        "phpmd/phpmd": "^2.15",
+        "phpstan/extension-installer": "^1.4",
+        "phpstan/phpstan": "^2.0",
+        "phpstan/phpstan-deprecation-rules": "^2.0",
+        "phpunit/phpunit": "^11.5",
+        "squizlabs/php_codesniffer": "^4.0"
     },
     "autoload": {
         "psr-4": {
@@ -22,13 +30,29 @@
         }
     },
     "config": {
+        "allow-plugins": {
+            "dealerdirect/phpcodesniffer-composer-installer": true,
+            "phpstan/extension-installer": true
+        },
         "platform": {
             "php": "8.2.0"
         }
     },
     "scripts": {
+        "test": [
+            "@test:lint",
+            "@test:phpunit",
+            "@test:phpstan",
+            "@test:phpmd"
+        ],
+        "test:lint": [
+            "@composer validate",
+            "phpcs --standard=phpcs.xml.dist"
+        ],
         "test:unit": "phpunit --testsuite unit",
         "test:integration": "phpunit --testsuite integration",
-        "test:phpunit": "phpunit --testsuite all"
+        "test:phpunit": "phpunit --testsuite all",
+        "test:phpstan": "phpstan analyse -c phpstan.neon.dist --memory-limit=2G",
+        "test:phpmd": "@php -d \"error_reporting=E_ALL & ~E_DEPRECATED\" vendor/bin/phpmd src ansi phpmd.xml.dist"
     }
 }

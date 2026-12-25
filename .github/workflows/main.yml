@@ -1,0 +1,33 @@
+name: Lint, test and analyse
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    name: ${{ matrix.script }} (PHP ${{ matrix.php }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { script: 'test:lint', php: '8.5' }
+          - { script: 'test:unit', php: '8.2' }
+          - { script: 'test:unit', php: '8.3' }
+          - { script: 'test:unit', php: '8.4' }
+          - { script: 'test:unit', php: '8.5' }
+          - { script: 'test:integration', php: '8.2' }
+          - { script: 'test:integration', php: '8.5' }
+          - { script: 'test:phpstan', php: '8.5' }
+          - { script: 'test:phpmd', php: '8.5' }
+    env:
+      PHP_VERSION: ${{ matrix.php }}
+    steps:
+      - uses: actions/checkout@v6
+      - run: docker compose build actions-tester
+      - run: docker compose run --rm actions-tester composer ${{ matrix.script }}
