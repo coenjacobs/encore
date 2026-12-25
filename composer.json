@@ -1,0 +1,34 @@
+{
+    "name": "coenjacobs/encore",
+    "description": "Checks generated autoloader file references in WordPress plugin distributions",
+    "bin": ["bin/encore"],
+    "require": {
+        "php": "^8.2",
+        "ext-zip": "*",
+        "nikic/php-parser": "^5.0",
+        "symfony/console": "^7.4"
+    },
+    "require-dev": {
+        "phpunit/phpunit": "^11.5"
+    },
+    "autoload": {
+        "psr-4": {
+            "CoenJacobs\\Encore\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "CoenJacobs\\Encore\\Tests\\": "tests/"
+        }
+    },
+    "config": {
+        "platform": {
+            "php": "8.2.0"
+        }
+    },
+    "scripts": {
+        "test:unit": "phpunit --testsuite unit",
+        "test:integration": "phpunit --testsuite integration",
+        "test:phpunit": "phpunit --testsuite all"
+    }
+}
