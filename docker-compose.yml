@@ -1,0 +1,16 @@
+services:
+  builder:
+    build:
+      context: .
+      target: develop
+      args:
+        PHP_VERSION: ${PHP_VERSION:-8.5}
+    volumes:
+      - .:/encore
+
+  actions-tester:
+    build:
+      context: .
+      target: builder
+      args:
+        PHP_VERSION: ${PHP_VERSION:-8.5}

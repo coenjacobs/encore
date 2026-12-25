@@ -1,0 +1,10 @@
+.git
+.github
+.idea
+.vscode
+.env
+.phpunit.cache
+.phpunit.result.cache
+vendor
+/build/
+auth.json
