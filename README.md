@@ -97,4 +97,4 @@ A file that's missing from both the classmap and the ZIP file is a different sto
 
 ## Working on Encore
 
-See [Testing Encore](docs/testing.md) to set up a checkout and run the tests.
+See [Testing Encore](docs/testing.md) to set up a checkout and run the tests, or [Releasing Encore](docs/releases.md) to rehearse a release without publishing it.
