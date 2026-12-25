@@ -1,0 +1,37 @@
+name: Rehearse release
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Version to simulate without creating a tag
+        default: '0.1.0'
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  packages:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - run: scripts/test-image-tags.sh
+      - name: Check Composer installs, PHAR and native image
+        env:
+          VERSION: ${{ inputs.version }}
+        run: scripts/rehearse.sh "$VERSION"
+      - uses: docker/setup-qemu-action@v4
+      - uses: docker/setup-buildx-action@v4
+      - name: Build all platforms without pushing
+        uses: docker/build-push-action@v7
+        with:
+          context: .
+          target: application
+          platforms: linux/amd64,linux/arm64,linux/arm/v7
+          build-args: COMPOSER_ROOT_VERSION=${{ inputs.version }}
+          outputs: type=cacheonly
+          push: false
